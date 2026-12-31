@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIVAN JOB T. CASTAÑEDA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Cinzel, Inter, Courier Prime, Great Vibes / Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital,wght@0,400;1,400&family=Dancing+Script:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- QRCode.js for crisp scannable QR codes -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F4',
+            paper: '#FFFFFF',
+            espresso: {
+              DEFAULT: '#3E2F26',
+              deep: '#2A201A',
+              muted: '#5C4A3F'
+            },
+            taupe: {
+              DEFAULT: '#8C715B',
+              light: '#C7B299',
+              soft: '#E8DFD3'
+            },
+            brass: {
+              DEFAULT: '#A68A56',
+              light: '#C5AD7E',
+              dark: '#7F673B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            mono: ['"Courier Prime"', 'Courier New', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle cotton-paper surface & architectural base */
+    body {
+      background-color: #FAF8F4;
+      color: #2A201A;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(rgba(62, 47, 38, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(166, 138, 86, 0.025) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Typography variants for site-wide and letter body */
+    body.site-font-arial,
+    body.site-font-arial * {
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+    body.site-font-georgia,
+    body.site-font-georgia * {
+      font-family: Georgia, "Times New Roman", serif !important;
+    }
+    body.site-font-handwrite,
+    body.site-font-handwrite * {
+      font-family: 'Dancing Script', cursive !important;
+    }
+
+    .font-style-arial {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.92;
+      letter-spacing: 0.02em;
+    }
+    .font-style-georgia {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.96rem;
+      font-weight: 400;
+      line-height: 1.95;
+      letter-spacing: 0.015em;
+    }
+    .font-style-handwrite {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.24rem;
+      font-weight: 500;
+      line-height: 1.85;
+      letter-spacing: 0.015em;
+    }
+    .font-style-roman {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.84rem;
+      font-weight: 400;
+      line-height: 2.05;
+      letter-spacing: 0.08em;
+    }
+
+    /* Minimal hairline form inputs */
+    .studio-input {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(140, 113, 91, 0.28);
+      color: #2A201A;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .studio-input:focus {
+      outline: none;
+      border-color: #A68A56;
+      box-shadow: 0 0 0 1px rgba(166, 138, 86, 0.25);
+    }
+
+    /* =============================================
+       ENVELOPE THEME CSS VARIABLES & PAPER TEXTURE
+       ============================================= */
+    .env-theme-kraft {
+      --env-back: #785F4B;
+      --env-left: #8C715B;
+      --env-right: #816752;
+      --env-bottom: #7B624E;
+      --env-top: #967B64;
+      --env-crease-light: rgba(255, 245, 230, 0.24);
+      --env-crease-dark: rgba(34, 23, 15, 0.34);
+      --env-lining: #FAF5EC;
+      --env-lining-accent: rgba(166, 138, 86, 0.36);
+    }
+    .env-theme-espresso {
+      --env-back: #2A201A;
+      --env-left: #3E2F26;
+      --env-right: #35271F;
+      --env-bottom: #2F231C;
+      --env-top: #46352B;
+      --env-crease-light: rgba(235, 214, 182, 0.16);
+      --env-crease-dark: rgba(12, 8, 5, 0.48);
+      --env-lining: #F7F2E7;
+      --env-lining-accent: rgba(166, 138, 86, 0.42);
+    }
+    .env-theme-alabaster {
+      --env-back: #C7B299;
+      --env-left: #D7C6B1;
+      --env-right: #CEBBA4;
+      --env-bottom: #C8B49C;
+      --env-top: #DFD1BE;
+      --env-crease-light: rgba(255, 252, 247, 0.36);
+      --env-crease-dark: rgba(58, 43, 30, 0.24);
+      --env-lining: #FFFFFF;
+      --env-lining-accent: rgba(140, 113, 91, 0.32);
+    }
+
+    /* Fine organic paper grain & cotton fiber micro-texture */
+    .env-paper-grain {
+      background-image:
+        radial-gradient(rgba(42, 32, 26, 0.065) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(255, 248, 235, 0.08) 0.75px, transparent 0.75px),
+        repeating-linear-gradient(
+          28deg,
+          rgba(42, 32, 26, 0.018) 0px,
+          rgba(42, 32, 26, 0.018) 1px,
+          transparent 1px,
+          transparent 6px
+        );
+      background-size: 7px 7px, 11px 11px, 18px 18px;
+      background-position: 0 0, 3px 4px, 0 0;
+    }
+
+    /* Vintage stationery card with aged parchment & brass frame */
+    .stationery-card {
+      background: linear-gradient(165deg, #FFFDF9 0%, #FAF5EB 55%, #F2E8D6 100%);
+      border: 1px solid rgba(140, 113, 91, 0.35);
+      box-shadow:
+        0 20px 44px -22px rgba(42, 32, 26, 0.28),
+        0 4px 14px rgba(42, 32, 26, 0.06);
+      position: relative;
+    }
+    .stationery-inset {
+      border: 1px solid rgba(166, 138, 86, 0.32);
+      box-shadow: inset 0 0 0 4px rgba(255, 253, 249, 0.75), inset 0 0 0 5px rgba(166, 138, 86, 0.16);
+      position: relative;
+    }
+
+    /* Wax Seal finishes */
+    .seal-brass {
+      background: radial-gradient(circle at 30% 28%, #D2BC8E 0%, #A68A56 52%, #745D34 100%);
+      color: #2A201A;
+      border-color: rgba(42, 32, 26, 0.22);
+    }
+    .seal-espresso {
+      background: radial-gradient(circle at 30% 28%, #5B4639 0%, #3E2F26 55%, #221914 100%);
+      color: #E8D9BC;
+      border-color: rgba(166, 138, 86, 0.3);
+    }
+    .seal-burgundy {
+      background: radial-gradient(circle at 30% 28%, #7E3B3F 0%, #582226 58%, #361215 100%);
+      color: #F4E9D8;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .seal-ivory {
+      background: radial-gradient(circle at 30% 28%, #FFFFFF 0%, #EFE9DF 58%, #D6CBBB 100%);
+      color: #3E2F26;
+      border-color: rgba(140, 113, 91, 0.32);
+    }
+
+    /* =============================================
+       ARCHITECTURAL 3D ENVELOPE WITH REALISTIC FOLDS
+       ============================================= */
+    .envelope-stage {
+      perspective: 1750px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 320px;
+      margin: 0 auto;
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (max-width: 500px) {
+      .envelope-wrapper {
+        height: 235px;
+      }
+    }
+
+    .envelope-wrapper.is-closed:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Matte paper back panel with subtle edge wear & lighting falloff */
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background-color: var(--env-back);
+      background-image:
+        linear-gradient(155deg, rgba(255, 248, 236, 0.12) 0%, transparent 45%, rgba(28, 18, 11, 0.24) 100%),
+        radial-gradient(rgba(42, 32, 26, 0.07) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 7px 7px;
+      border-radius: 4px;
+      border: 1px solid rgba(42, 32, 26, 0.22);
+      box-shadow:
+        0 24px 50px -20px rgba(34, 23, 15, 0.38),
+        0 6px 14px rgba(34, 23, 15, 0.12),
+        inset 0 1px 0 var(--env-crease-light),
+        inset 0 -1px 2px var(--env-crease-dark);
+      overflow: hidden;
+    }
+
+    /* Crisp inner lining with double-line gold foil border */
+    .env-lining {
+      position: absolute;
+      inset: 7px;
+      background-color: var(--env-lining);
+      border: 1px solid var(--env-lining-accent);
+      box-shadow:
+        inset 0 0 0 4px var(--env-lining),
+        inset 0 0 0 5px var(--env-lining-accent),
+        inset 0 6px 14px rgba(42, 32, 26, 0.08);
+    }
+
+    /* Folded ivory letter card inside with cast shadow from pocket & flap */
+    .env-letter {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      bottom: 8%;
+      height: 82%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EB 100%);
+      border: 1px solid rgba(166, 138, 86, 0.36);
+      box-shadow:
+        0 -4px 12px rgba(34, 23, 15, 0.14),
+        0 6px 18px rgba(42, 32, 26, 0.12);
+      z-index: 2;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.9s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .envelope-wrapper.is-open .env-letter {
+      transform: translateY(-56%);
+      z-index: 4;
+      box-shadow: 0 20px 38px -10px rgba(34, 23, 15, 0.24);
+    }
+
+    /* Left, right, and bottom folded pocket flaps with directional lighting & crease highlights */
+    .env-flap-left {
+      position: absolute;
+      inset: 0;
+      background-color: var(--env-left);
+      background-image:
+        linear-gradient(90deg, rgba(255, 247, 234, 0.15) 0%, rgba(32, 21, 14, 0.16) 100%),
+        radial-gradient(rgba(42, 32, 26, 0.065) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 7px 7px;
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 4px 0 0 4px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(2px 0 3px rgba(24, 15, 9, 0.22));
+    }
+    .env-flap-left::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 99.4%, 51.6% 52%, 52.3% 52.5%, 0 100%);
+      background: var(--env-crease-light);
+    }
+
+    .env-flap-right {
+      position: absolute;
+      inset: 0;
+      background-color: var(--env-right);
+      background-image:
+        linear-gradient(270deg, rgba(255, 247, 234, 0.1) 0%, rgba(28, 18, 11, 0.24) 100%),
+        radial-gradient(rgba(42, 32, 26, 0.065) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 7px 7px;
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 0 4px 4px 0;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(-2px 0 3px rgba(24, 15, 9, 0.24));
+    }
+    .env-flap-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(100% 99.4%, 48.4% 52%, 47.7% 52.5%, 100% 100%);
+      background: var(--env-crease-dark);
+    }
+
+    .env-flap-bottom {
+      position: absolute;
+      inset: 0;
+      background-color: var(--env-bottom);
+      background-image:
+        linear-gradient(180deg, rgba(255, 248, 236, 0.12) 0%, rgba(26, 17, 11, 0.22) 100%),
+        radial-gradient(rgba(42, 32, 26, 0.07) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 7px 7px;
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      border-radius: 0 0 4px 4px;
+      z-index: 6;
+      filter: drop-shadow(0 -2px 4px rgba(24, 15, 9, 0.26));
+      pointer-events: none;
+    }
+    /* Crisp folded top bevel along the bottom pocket flap */
+    .env-flap-bottom::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%, 99.3% 100%, 50% 48.3%, 0.7% 100%);
+      background: var(--env-crease-light);
+    }
+
+    /* Vintage postage stamp & cancellation postmark on upper-right envelope */
+    .env-postage {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      z-index: 7;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.86;
+      transition: opacity 0.35s ease;
+    }
+    .envelope-wrapper.is-open .env-postage {
+      opacity: 0;
+    }
+    .env-stamp {
+      width: 44px;
+      height: 52px;
+      background: linear-gradient(155deg, #FFFDF8 0%, #F4EBD9 100%);
+      border: 1px dashed rgba(127, 103, 59, 0.65);
+      box-shadow: 0 2px 5px rgba(24, 15, 9, 0.22), inset 0 0 0 2px rgba(166, 138, 86, 0.24);
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      color: #5C4A3F;
+    }
+    .env-postmark {
+      width: 58px;
+      height: 36px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      color: rgba(42, 32, 26, 0.36);
+      transform: rotate(-10deg);
+    }
+    .env-postmark-lines span {
+      display: block;
+      height: 1px;
+      width: 54px;
+      background: currentColor;
+    }
+
+    /* Subtle hairline address plate with soft drop shadow */
+    .env-recipient-plate {
+      position: absolute;
+      bottom: 13%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 7;
+      text-align: center;
+      pointer-events: none;
+      width: 78%;
+      transition: opacity 0.35s ease;
+      filter: drop-shadow(0 3px 6px rgba(24, 15, 9, 0.22));
+    }
+    .envelope-wrapper.is-open .env-recipient-plate {
+      opacity: 0;
+    }
+
+    /* Top 3D rotating flap with hinge crease & cast shadow */
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 8;
+    }
+    .envelope-wrapper.is-open .env-flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .env-flap-top-outer,
+    .env-flap-top-inner {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    .env-flap-top-outer {
+      background-color: var(--env-top);
+      background-image:
+        linear-gradient(180deg, rgba(255, 249, 238, 0.18) 0%, rgba(166, 138, 86, 0.04) 55%, rgba(26, 17, 11, 0.26) 100%),
+        radial-gradient(rgba(42, 32, 26, 0.07) 0.75px, transparent 0.75px);
+      background-size: 100% 100%, 7px 7px;
+      filter: drop-shadow(0 5px 7px rgba(24, 15, 9, 0.28));
+    }
+    /* Hinge crease line along top edge */
+    .env-flap-top-outer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--env-crease-dark), var(--env-crease-light), var(--env-crease-dark));
+    }
+    .env-flap-top-inner {
+      background-color: var(--env-lining);
+      background-image: linear-gradient(180deg, rgba(42, 32, 26, 0.09) 0%, transparent 45%);
+      transform: rotateX(180deg);
+      border-top: 1px solid var(--env-lining-accent);
+    }
+
+    /* Embossed circular wax seal pressed into cardstock with contact shadow */
+    .wax-seal {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border-width: 1.5px;
+      border-style: solid;
+      box-shadow:
+        0 8px 16px -2px rgba(20, 13, 8, 0.44),
+        0 2px 5px rgba(20, 13, 8, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 0.38),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.32);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+    }
+    /* Subtle pressed paper halo around the wax seal */
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(25, 16, 10, 0.22);
+      box-shadow: 0 2px 6px rgba(20, 13, 8, 0.22);
+      pointer-events: none;
+    }
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid currentColor;
+      opacity: 0.34;
+    }
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.05);
+      box-shadow:
+        0 10px 20px -2px rgba(20, 13, 8, 0.48),
+        0 3px 6px rgba(20, 13, 8, 0.3),
+        inset 0 2px 3px rgba(255, 255, 255, 0.42),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.34);
+    }
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.75);
+      pointer-events: none;
+    }
+
+    /* Subtle fade transition */
+    .fade-in {
+      animation: fadeSmooth 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSmooth {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Clean print stylesheet — prints only the letter stationery */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .stationery-card {
+        box-shadow: none !important;
+        border: 1px solid #C7B299 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brass/20 selection:text-espresso-deep">
+
+  <!-- Minimal Architectural Header -->
+  <header class="no-print w-full border-b border-taupe/15 bg-ivory/90 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-7 h-7 border border-brass/70 flex items-center justify-center font-display text-[11px] text-brass-dark tracking-wider" aria-label="A">
+          A
+        </div>
+        <div class="leading-none">
+          <h1 class="font-display text-xs sm:text-sm tracking-[0.22em] text-espresso-deep uppercase">AIVAN JOB T. CASTAÑEDA</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <button id="header-btn-create" type="button" onclick="enterStudioMode()" class="hidden px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-espresso border border-taupe/35 hover:border-brass hover:text-brass-dark bg-white transition">
+          Create Your Own Note
+        </button>
+        <button id="header-btn-share" type="button" onclick="openShareModal()" class="px-4 sm:px-5 py-2 text-[11px] uppercase tracking-[0.16em] bg-espresso-deep hover:bg-espresso text-ivory transition flex items-center gap-2">
+          <span>Send &amp; QR Code</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full">
+
+    <!-- ===================================================
+         MODE 1: COMPOSE STUDIO (Split-Pane on Desktop)
+         =================================================== -->
+    <div id="view-studio" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 lg:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+
+        <!-- LEFT COLUMN: Compose Studio Controls -->
+        <section class="no-print lg:col-span-5 bg-white border border-taupe/20 p-6 sm:p-8 space-y-6">
+          <div class="border-b border-taupe/15 pb-4">
+            <p class="font-display text-[10px] tracking-[0.25em] uppercase text-brass-dark">Stationery Details</p>
+            <h2 class="font-serif text-2xl text-espresso-deep mt-1">Compose Your Note</h2>
+          </div>
+
+          <!-- Form Inputs -->
+          <div class="space-y-4">
+            <div>
+              <label for="input-subtitle" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Occasion Subtitle</label>
+              <input id="input-subtitle" type="text" value="" oninput="syncAndRender()"
+                placeholder="e.g., A Note for You"
+                class="studio-input px-3.5 py-2.5 text-sm font-serif text-base" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="input-recipient" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Recipient Name</label>
+                <input id="input-recipient" type="text" value="" oninput="syncAndRender()"
+                  placeholder="Recipient's name"
+                  class="studio-input px-3.5 py-2.5 text-sm font-serif text-base" />
+              </div>
+              <div>
+                <label for="input-date" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Date or Label (Optional)</label>
+                <input id="input-date" type="text" value="" oninput="syncAndRender()"
+                  placeholder="Optional"
+                  class="studio-input px-3.5 py-2.5 text-xs font-display tracking-wider" />
+              </div>
+            </div>
+
+            <div>
+              <label for="input-message" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Letter Message</label>
+              <textarea id="input-message" rows="6" oninput="syncAndRender()"
+                placeholder="Write your message here..."
+                class="studio-input px-3.5 py-3 text-sm font-serif text-base leading-relaxed resize-y"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="input-closing" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Closing Salutation</label>
+                <input id="input-closing" type="text" value="Warmly," oninput="syncAndRender()"
+                  placeholder="e.g., Warmly,"
+                  class="studio-input px-3.5 py-2.5 text-sm font-serif italic text-base" />
+              </div>
+              <div>
+                <label for="input-sender" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Sender Name</label>
+                <input id="input-sender" type="text" value="" oninput="syncAndRender()"
+                  placeholder="Your name"
+                  class="studio-input px-3.5 py-2.5 text-sm font-serif text-base" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Styling Controls -->
+          <div class="pt-5 border-t border-taupe/15 space-y-5">
+            <!-- Envelope Paper Tone -->
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-2">Envelope Paper Tone</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setEnvelopeTheme('kraft')" id="theme-btn-kraft" class="theme-btn border border-brass bg-ivory px-2.5 py-2 text-[11px] text-espresso-deep flex flex-col items-center gap-1.5 transition">
+                  <span class="w-5 h-5 border border-black/15" style="background: linear-gradient(135deg, #8C715B 50%, #FFFFFF 50%);"></span>
+                  <span>Kraft</span>
+                </button>
+                <button type="button" onclick="setEnvelopeTheme('espresso')" id="theme-btn-espresso" class="theme-btn border border-taupe/25 bg-white px-2.5 py-2 text-[11px] text-taupe-dark flex flex-col items-center gap-1.5 transition hover:border-brass/60">
+                  <span class="w-5 h-5 border border-black/15" style="background: linear-gradient(135deg, #3E2F26 50%, #FAF8F4 50%);"></span>
+                  <span>Espresso</span>
+                </button>
+                <button type="button" onclick="setEnvelopeTheme('alabaster')" id="theme-btn-alabaster" class="theme-btn border border-taupe/25 bg-white px-2.5 py-2 text-[11px] text-taupe-dark flex flex-col items-center gap-1.5 transition hover:border-brass/60">
+                  <span class="w-5 h-5 border border-black/15" style="background: linear-gradient(135deg, #C7B299 50%, #FFFFFF 50%);"></span>
+                  <span>Alabaster</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Typography Style -->
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-2">Typography Style</span>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setFontStyle('arial')" id="font-btn-arial" style="font-family: Arial, Helvetica, sans-serif;" class="border border-brass bg-ivory py-2 text-xs text-espresso-deep transition">
+                  Arial
+                </button>
+                <button type="button" onclick="setFontStyle('georgia')" id="font-btn-georgia" style="font-family: Georgia, serif;" class="border border-taupe/25 bg-white py-2 text-xs text-taupe hover:border-brass/60 transition">
+                  Georgia
+                </button>
+                <button type="button" onclick="setFontStyle('handwrite')" id="font-btn-handwrite" style="font-family: 'Dancing Script', cursive;" class="border border-taupe/25 bg-white py-2 text-base leading-none text-taupe hover:border-brass/60 transition">
+                  Handwrite
+                </button>
+              </div>
+            </div>
+
+            <!-- Wax Seal Customization -->
+            <div class="grid grid-cols-12 gap-3 items-end">
+              <div class="col-span-4">
+                <label for="input-monogram" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Monogram</label>
+                <input id="input-monogram" type="text" maxlength="3" value="" oninput="syncAndRender()"
+                  placeholder="Initials"
+                  class="studio-input px-2 py-2 text-center font-display text-xs tracking-widest uppercase" />
+              </div>
+              <div class="col-span-8">
+                <span class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Seal Finish</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="setSealFinish('brass')" id="seal-btn-brass" title="Antique Brass" class="w-8 h-8 rounded-full seal-brass border-2 ring-2 ring-brass ring-offset-1 transition"></button>
+                  <button type="button" onclick="setSealFinish('espresso')" id="seal-btn-espresso" title="Matte Espresso" class="w-8 h-8 rounded-full seal-espresso border border-taupe/30 transition"></button>
+                  <button type="button" onclick="setSealFinish('burgundy')" id="seal-btn-burgundy" title="Deep Burgundy" class="w-8 h-8 rounded-full seal-burgundy border border-taupe/30 transition"></button>
+                  <button type="button" onclick="setSealFinish('ivory')" id="seal-btn-ivory" title="Ivory Pearl" class="w-8 h-8 rounded-full seal-ivory border border-taupe/30 transition"></button>
+                  <button type="button" onclick="setSealFinish('custom')" id="seal-btn-custom" title="Custom Color" class="w-8 h-8 rounded-full border border-taupe/40 flex items-center justify-center text-[10px] font-display text-espresso-deep bg-ivory transition hover:border-brass" style="background: conic-gradient(#A68A56, #7E3B3F, #3E2F26, #EFE9DF, #A68A56);">
+                    <span class="w-3.5 h-3.5 rounded-full bg-white/90 border border-black/10 flex items-center justify-center text-[9px] leading-none">+</span>
+                  </button>
+                  <div id="custom-seal-picker-wrap" class="hidden items-center gap-1.5 pl-1">
+                    <input id="input-custom-seal-color" type="color" value="#6B4423" oninput="setCustomSealColor(this.value)" aria-label="Custom wax seal color" class="w-7 h-7 p-0 border border-taupe/35 bg-white cursor-pointer rounded" />
+                    <span id="custom-seal-hex" class="font-mono text-[10px] text-taupe uppercase tracking-wider">#6B4423</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Footer -->
+          <div class="pt-4 border-t border-taupe/15 flex flex-col sm:flex-row gap-2.5">
+            <button type="button" onclick="openShareModal()" class="flex-1 py-3 bg-espresso-deep hover:bg-espresso text-ivory text-[11px] uppercase tracking-[0.18em] transition">
+              Send or Scan QR Code
+            </button>
+            <button type="button" onclick="window.print()" class="px-5 py-3 bg-white border border-taupe/35 hover:border-brass text-espresso text-[11px] uppercase tracking-[0.18em] transition">
+              Print
+            </button>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Live Preview Stage -->
+        <section class="lg:col-span-7 flex flex-col items-center">
+          <!-- Preview Toggle Bar -->
+          <div class="no-print w-full max-w-xl flex items-center justify-between border-b border-taupe/20 pb-3 mb-7">
+            <span class="font-display text-[10px] tracking-[0.24em] uppercase text-taupe">Live Preview</span>
+            <div class="inline-flex border border-taupe/25 bg-white p-0.5">
+              <button type="button" id="preview-tab-letter" onclick="setPreviewTab('letter')" class="px-4 py-1.5 text-[10px] uppercase tracking-[0.16em] bg-espresso-deep text-ivory transition">
+                Letter View
+              </button>
+              <button type="button" id="preview-tab-envelope" onclick="setPreviewTab('envelope')" class="px-4 py-1.5 text-[10px] uppercase tracking-[0.16em] text-espresso hover:bg-ivory transition">
+                Sealed Envelope
+              </button>
+            </div>
+          </div>
+
+          <!-- LIVE LETTER PREVIEW -->
+          <div id="print-area" class="w-full max-w-xl fade-in">
+            <div class="stationery-card p-3 sm:p-4">
+              <div class="stationery-inset px-7 py-10 sm:px-14 sm:py-14">
+                <p id="prev-date" class="text-center font-display text-[9.5px] sm:text-[10px] tracking-[0.32em] uppercase text-brass-dark mb-3.5"></p>
+                <h2 id="prev-subtitle" class="text-center font-serif text-2xl sm:text-3xl font-light text-espresso-deep tracking-wide mb-6"></h2>
+
+                <div class="flex items-center justify-center gap-4 mb-8">
+                  <span class="h-px w-10 bg-brass/40"></span>
+                  <span class="font-display text-[9px] text-brass tracking-widest">◆</span>
+                  <span class="h-px w-10 bg-brass/40"></span>
+                </div>
+
+                <p id="prev-recipient-line" class="font-serif italic text-base sm:text-lg font-light text-espresso-muted mb-5"></p>
+
+                <div id="prev-message" class="whitespace-pre-line text-espresso-deep mb-9"></div>
+
+                <div class="flex flex-col items-end mt-7">
+                  <p id="prev-closing" class="font-serif italic text-sm sm:text-base font-light text-espresso-muted mb-1"></p>
+                  <p id="prev-sender" class="font-serif text-lg sm:text-xl font-normal tracking-wide text-espresso-deep"></p>
+                </div>
+
+                <div class="flex items-center justify-center mt-11 pt-5 border-t border-taupe/15">
+                  <span id="prev-monogram-footer" class="font-display text-[9px] tracking-[0.34em] uppercase text-taupe"></span>
+                </div>
+                <p class="text-center font-display text-[8px] tracking-[0.26em] uppercase text-taupe/80 mt-2">AIVAN JOB T. CASTAÑEDA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE ENVELOPE PREVIEW -->
+          <div id="studio-envelope-pane" class="hidden no-print w-full max-w-xl py-8 flex-col items-center fade-in">
+            <div class="envelope-stage w-full pt-8 pb-6">
+              <div id="studio-env-wrapper" class="envelope-wrapper env-theme-kraft is-closed" onclick="toggleStudioEnvelope()" role="button" tabindex="0">
+                <div class="env-back">
+                  <div class="env-lining"></div>
+                </div>
+                <div class="env-letter">
+                  <p id="studio-env-date" class="font-display text-[9px] tracking-[0.26em] uppercase text-brass-dark mb-1.5"></p>
+                  <p id="studio-env-subtitle" class="font-serif text-lg sm:text-xl text-espresso-deep"></p>
+                  <span class="mt-3 text-[9px] uppercase tracking-[0.2em] text-taupe">Click to preview letter</span>
+                </div>
+                <div class="env-flap-left"></div>
+                <div class="env-flap-right"></div>
+                <div class="env-flap-bottom"></div>
+                <div class="env-postage" aria-hidden="true">
+                  <div class="env-postmark env-postmark-lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="env-stamp">
+                    <span class="font-display text-[6px] tracking-[0.18em] uppercase">POST</span>
+                    <span class="font-serif italic text-[11px] leading-none text-brass-dark">✦</span>
+                    <span class="font-mono text-[6px] tracking-widest">AIR</span>
+                  </div>
+                </div>
+                <div class="env-recipient-plate">
+                  <div class="inline-block bg-ivory/95 border border-brass/45 px-5 py-2">
+                    <p class="font-display text-[8px] tracking-[0.26em] uppercase text-taupe mb-0.5">For</p>
+                    <p id="studio-env-recipient" class="font-display text-xs sm:text-sm tracking-[0.18em] uppercase text-espresso-deep"></p>
+                  </div>
+                </div>
+                <div class="env-flap-top">
+                  <div class="env-flap-top-outer"></div>
+                  <div class="env-flap-top-inner"></div>
+                </div>
+                <div id="studio-wax-seal" class="wax-seal seal-brass">
+                  <span id="studio-seal-monogram" class="font-display text-xs tracking-wider font-medium select-none"></span>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-taupe mt-2">Click the wax seal to test the opening</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===================================================
+         MODE 2: DEDICATED RECIPIENT VIEW (#note=...)
+         =================================================== -->
+    <div id="view-recipient" class="hidden max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-16 min-h-[calc(100vh-140px)] flex flex-col items-center justify-center">
+
+      <!-- Sealed / Opening Envelope Stage -->
+      <div id="rec-envelope-stage" class="w-full flex flex-col items-center fade-in">
+        <div class="text-center mb-10">
+          <p id="rec-env-eyebrow" class="font-display text-[10px] tracking-[0.28em] uppercase text-brass-dark mb-1.5">Private Correspondence</p>
+          <h2 id="rec-env-heading" class="font-serif text-3xl sm:text-4xl text-espresso-deep font-normal">For <span id="rec-heading-name"></span></h2>
+        </div>
+
+        <div class="envelope-stage w-full pt-8 pb-6">
+          <div id="rec-env-wrapper" class="envelope-wrapper env-theme-kraft is-closed" onclick="openRecipientEnvelope()" role="button" tabindex="0">
+            <div class="env-back">
+              <div class="env-lining"></div>
+            </div>
+            <div class="env-letter">
+              <p id="rec-card-date" class="font-display text-[9px] tracking-[0.26em] uppercase text-brass-dark mb-2"></p>
+              <p id="rec-card-subtitle" class="font-serif text-xl sm:text-2xl text-espresso-deep"></p>
+            </div>
+            <div class="env-flap-left"></div>
+            <div class="env-flap-right"></div>
+            <div class="env-flap-bottom"></div>
+            <div class="env-postage" aria-hidden="true">
+              <div class="env-postmark env-postmark-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="env-stamp">
+                <span class="font-display text-[6px] tracking-[0.18em] uppercase">POST</span>
+                <span class="font-serif italic text-[11px] leading-none text-brass-dark">✦</span>
+                <span class="font-mono text-[6px] tracking-widest">AIR</span>
+              </div>
+            </div>
+            <div class="env-recipient-plate">
+              <div class="inline-block bg-ivory/95 border border-brass/45 px-6 py-2">
+                <p class="font-display text-[8px] tracking-[0.28em] uppercase text-taupe mb-0.5">To</p>
+                <p id="rec-plate-name" class="font-display text-xs sm:text-sm tracking-[0.2em] uppercase text-espresso-deep"></p>
+              </div>
+            </div>
+            <div class="env-flap-top">
+              <div class="env-flap-top-outer"></div>
+              <div class="env-flap-top-inner"></div>
+            </div>
+            <div id="rec-wax-seal" class="wax-seal seal-brass">
+              <span id="rec-seal-monogram" class="font-display text-xs tracking-wider font-medium select-none"></span>
+            </div>
+          </div>
+        </div>
+
+        <p id="rec-prompt-text" class="text-[11px] uppercase tracking-[0.24em] text-taupe mt-4">Click the seal to open.</p>
+      </div>
+
+      <!-- Revealed Recipient Letter View -->
+      <div id="rec-letter-stage" class="hidden w-full max-w-2xl fade-in">
+        <div class="stationery-card p-3 sm:p-5">
+          <div class="stationery-inset px-7 py-12 sm:px-16 sm:py-16">
+            <p id="rec-full-date" class="text-center font-display text-[9.5px] sm:text-[10px] tracking-[0.32em] uppercase text-brass-dark mb-3.5"></p>
+            <h2 id="rec-full-subtitle" class="text-center font-serif text-2xl sm:text-3xl font-light text-espresso-deep tracking-wide mb-6"></h2>
+
+            <div class="flex items-center justify-center gap-4 mb-9">
+              <span class="h-px w-12 bg-brass/40"></span>
+              <span class="font-display text-[9px] text-brass tracking-widest">◆</span>
+              <span class="h-px w-12 bg-brass/40"></span>
+            </div>
+
+            <p id="rec-full-recipient" class="font-serif italic text-base sm:text-lg font-light text-espresso-muted mb-5"></p>
+            <div id="rec-full-message" class="whitespace-pre-line text-espresso-deep mb-10"></div>
+
+            <div class="flex flex-col items-end mt-7">
+              <p id="rec-full-closing" class="font-serif italic text-sm sm:text-base font-light text-espresso-muted mb-1"></p>
+              <p id="rec-full-sender" class="font-serif text-lg sm:text-xl font-normal tracking-wide text-espresso-deep"></p>
+            </div>
+
+            <div class="flex items-center justify-center mt-12 pt-5 border-t border-taupe/15">
+              <span id="rec-full-monogram" class="font-display text-[9px] tracking-[0.34em] uppercase text-taupe"></span>
+            </div>
+            <p class="text-center font-display text-[8px] tracking-[0.26em] uppercase text-taupe/80 mt-2">AIVAN JOB T. CASTAÑEDA</p>
+          </div>
+        </div>
+
+        <div class="no-print mt-8 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="resealRecipientEnvelope()" class="px-5 py-2.5 bg-white border border-taupe/35 hover:border-brass text-espresso text-[11px] uppercase tracking-[0.16em] transition">
+            Re-seal Envelope
+          </button>
+          <button type="button" onclick="window.print()" class="px-5 py-2.5 bg-white border border-taupe/35 hover:border-brass text-espresso text-[11px] uppercase tracking-[0.16em] transition">
+            Print Letter
+          </button>
+          <button type="button" onclick="enterStudioMode()" class="px-5 py-2.5 bg-espresso-deep hover:bg-espresso text-ivory text-[11px] uppercase tracking-[0.16em] transition">
+            Create Your Own Note
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="no-print border-t border-taupe/15 py-5 text-center space-y-1.5">
+    <p class="text-[10px] uppercase tracking-[0.22em] text-taupe">
+      Notes are privately encoded in your link
+    </p>
+    <p class="font-display text-[10px] uppercase tracking-[0.26em] text-espresso-deep">
+      AIVAN JOB T. CASTAÑEDA
+    </p>
+  </footer>
+
+  <!-- ===================================================
+       SEND & QR CODE MODAL
+       =================================================== -->
+  <div id="share-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-espresso-deep/55 backdrop-blur-xs p-4">
+    <div class="bg-white border border-brass/40 max-w-md w-full p-7 sm:p-8 relative fade-in">
+      <button type="button" onclick="closeShareModal()" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-taupe hover:text-espresso-deep transition">
+        ✕
+      </button>
+
+      <div class="text-center mb-6">
+        <p class="font-display text-[10px] tracking-[0.26em] uppercase text-brass-dark">Private Delivery</p>
+        <h3 class="font-serif text-2xl text-espresso-deep mt-1">Share Your Stationery</h3>
+        <p class="text-xs text-taupe mt-1">Recipients open this note directly inside its sealed envelope.</p>
+      </div>
+
+      <!-- Framed QR Code Card -->
+      <div class="bg-ivory border border-taupe/25 p-6 mb-6 flex flex-col items-center">
+        <div class="bg-white p-4 border border-brass/35">
+          <div id="qrcode-container"></div>
+        </div>
+        <p id="qr-caption" class="font-display text-[9px] tracking-[0.22em] uppercase text-taupe mt-4">Scan to Unseal</p>
+        <p id="qr-status-note" class="text-[10px] text-taupe/90 mt-1 text-center"></p>
+      </div>
+
+      <!-- Optional Camera Scan Test -->
+      <div id="qr-camera-box" class="hidden mb-5 border border-taupe/25 bg-ivory p-3">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-display text-[9px] tracking-[0.2em] uppercase text-espresso-deep">Camera Scanner Test</span>
+          <button type="button" onclick="stopCameraScanTest()" class="text-[10px] uppercase tracking-wider text-taupe hover:text-espresso-deep">Stop</button>
+        </div>
+        <video id="qr-camera-video" class="w-full h-44 object-cover bg-espresso-deep border border-taupe/20" playsinline muted></video>
+        <p id="qr-camera-result" class="text-[11px] text-espresso mt-2 break-all"></p>
+      </div>
+
+      <!-- Actions -->
+      <div class="space-y-2.5">
+        <button type="button" onclick="copyShareLink()" class="w-full py-3 bg-espresso-deep hover:bg-espresso text-ivory text-[11px] uppercase tracking-[0.18em] transition">
+          Copy Shareable Link
+        </button>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="downloadQRCode()" class="py-2.5 bg-white border border-taupe/35 hover:border-brass text-espresso text-[10px] uppercase tracking-[0.16em] transition">
+            Download QR (PNG)
+          </button>
+          <button type="button" onclick="toggleCameraScanTest()" class="py-2.5 bg-white border border-taupe/35 hover:border-brass text-espresso text-[10px] uppercase tracking-[0.16em] transition">
+            Test Scan QR
+          </button>
+        </div>
+
+        <a id="mailto-link" href="#" class="py-2.5 bg-white border border-taupe/35 hover:border-brass text-espresso text-[10px] uppercase tracking-[0.16em] transition text-center block">
+          Send via Email
+        </a>
+
+        <button type="button" onclick="closeShareModal(); window.print();" class="w-full py-2.5 bg-ivory border border-taupe/25 hover:border-brass text-espresso text-[10px] uppercase tracking-[0.16em] transition">
+          Print Stationery
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-espresso-deep text-ivory px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    // Default stationery state for any visitor
+    let state = {
+      sub: '',
+      rec: '',
+      dt: '',
+      msg: '',
+      cls: 'Warmly,',
+      snd: '',
+      mon: '',
+      thm: 'kraft',
+      fnt: 'arial',
+      sl: 'brass',
+      sc: '#6B4423'
+    };
+
+    let isStudioEnvOpen = false;
+    let isRecipientMode = false;
+
+    // Encode and decode note payload safely for URL hash sharing (compact URL-safe base64)
+    function encodePayload(obj) {
+      try {
+        const jsonStr = JSON.stringify(obj);
+        const utf8Bytes = new TextEncoder().encode(jsonStr);
+        let binary = '';
+        for (let i = 0; i < utf8Bytes.length; i++) {
+          binary += String.fromCharCode(utf8Bytes[i]);
+        }
+        return btoa(binary)
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodePayload(encoded) {
+      try {
+        if (!encoded) return null;
+        let base64 = decodeURIComponent(encoded)
+          .replace(/-/g, '+')
+          .replace(/_/g, '/');
+        while (base64.length % 4) {
+          base64 += '=';
+        }
+        const binary = atob(base64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        const jsonStr = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonStr);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getCompactShareState() {
+      const compact = { ...state };
+      if (compact.sl !== 'custom') {
+        delete compact.sc;
+      }
+      return compact;
+    }
+
+    // Color helpers for realistic 3D custom wax seals
+    function hexToRgb(hex) {
+      const clean = (hex || '#6B4423').replace('#', '').trim();
+      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const num = parseInt(full, 16);
+      if (Number.isNaN(num)) return { r: 107, g: 68, b: 35 };
+      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+    }
+
+    function adjustRgb(rgb, factor) {
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      if (factor >= 0) {
+        return {
+          r: clamp(rgb.r + (255 - rgb.r) * factor),
+          g: clamp(rgb.g + (255 - rgb.g) * factor),
+          b: clamp(rgb.b + (255 - rgb.b) * factor)
+        };
+      }
+      return {
+        r: clamp(rgb.r * (1 + factor)),
+        g: clamp(rgb.g * (1 + factor)),
+        b: clamp(rgb.b * (1 + factor))
+      };
+    }
+
+    function rgbToCss(rgb) {
+      return `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
+    }
+
+    function applySealStyle(sealEl, finish, customHex) {
+      sealEl.classList.remove('seal-brass', 'seal-espresso', 'seal-burgundy', 'seal-ivory');
+      if (finish === 'custom') {
+        const base = hexToRgb(customHex);
+        const light = adjustRgb(base, 0.34);
+        const dark = adjustRgb(base, -0.36);
+        const luminance = (0.299 * base.r + 0.587 * base.g + 0.114 * base.b) / 255;
+        sealEl.style.background = `radial-gradient(circle at 30% 28%, ${rgbToCss(light)} 0%, ${rgbToCss(base)} 54%, ${rgbToCss(dark)} 100%)`;
+        sealEl.style.color = luminance > 0.58 ? '#2A201A' : '#F4E9D8';
+        sealEl.style.borderColor = luminance > 0.58 ? 'rgba(42, 32, 26, 0.24)' : 'rgba(255, 255, 255, 0.22)';
+      } else {
+        sealEl.style.background = '';
+        sealEl.style.color = '';
+        sealEl.style.borderColor = '';
+        sealEl.classList.add(`seal-${finish || 'brass'}`);
+      }
+    }
+
+    function getShareUrl() {
+      const base = window.location.href.split('#')[0];
+      return `${base}#note=${encodePayload(getCompactShareState())}`;
+    }
+
+    function getFontClass(fnt) {
+      if (fnt === 'georgia') return 'font-style-georgia';
+      if (fnt === 'handwrite') return 'font-style-handwrite';
+      return 'font-style-arial';
+    }
+
+    function applySiteFont(fnt) {
+      document.body.classList.remove('site-font-arial', 'site-font-georgia', 'site-font-handwrite');
+      if (fnt === 'georgia') {
+        document.body.classList.add('site-font-georgia');
+      } else if (fnt === 'handwrite') {
+        document.body.classList.add('site-font-handwrite');
+      } else {
+        document.body.classList.add('site-font-arial');
+      }
+    }
+
+    function setFontStyle(fnt) {
+      state.fnt = fnt;
+      applySiteFont(fnt);
+      const map = {
+        arial: 'text-xs',
+        georgia: 'text-xs',
+        handwrite: 'text-base leading-none'
+      };
+      ['arial', 'georgia', 'handwrite'].forEach(f => {
+        const btn = document.getElementById(`font-btn-${f}`);
+        if (!btn) return;
+        btn.className = f === fnt
+          ? `border border-brass bg-ivory py-2 ${map[f]} text-espresso-deep transition`
+          : `border border-taupe/25 bg-white py-2 ${map[f]} text-taupe hover:border-brass/60 transition`;
+      });
+      renderStudioPreview();
+    }
+
+    // Envelope paper tone selection
+    function setEnvelopeTheme(thm) {
+      state.thm = thm;
+      ['kraft', 'espresso', 'alabaster'].forEach(t => {
+        const btn = document.getElementById(`theme-btn-${t}`);
+        if (!btn) return;
+        btn.className = t === thm
+          ? 'theme-btn border border-brass bg-ivory px-2.5 py-2 text-[11px] text-espresso-deep flex flex-col items-center gap-1.5 transition'
+          : 'theme-btn border border-taupe/25 bg-white px-2.5 py-2 text-[11px] text-taupe-dark flex flex-col items-center gap-1.5 transition hover:border-brass/60';
+      });
+      renderStudioPreview();
+    }
+
+    // Wax seal finish selection
+    function setSealFinish(finish) {
+      state.sl = finish;
+      const customWrap = document.getElementById('custom-seal-picker-wrap');
+      if (customWrap) {
+        if (finish === 'custom') {
+          customWrap.classList.remove('hidden');
+          customWrap.classList.add('flex');
+        } else {
+          customWrap.classList.add('hidden');
+          customWrap.classList.remove('flex');
+        }
+      }
+
+      ['brass', 'espresso', 'burgundy', 'ivory', 'custom'].forEach(f => {
+        const btn = document.getElementById(`seal-btn-${f}`);
+        if (!btn) return;
+        if (f === finish) {
+          btn.classList.add('ring-2', 'ring-brass', 'ring-offset-1');
+        } else {
+          btn.classList.remove('ring-2', 'ring-brass', 'ring-offset-1');
+        }
+      });
+      renderStudioPreview();
+    }
+
+    // Custom wax seal hex color handler
+    function setCustomSealColor(hexValue) {
+      state.sc = hexValue || '#6B4423';
+      state.sl = 'custom';
+      const hexLabel = document.getElementById('custom-seal-hex');
+      if (hexLabel) {
+        hexLabel.textContent = state.sc.toUpperCase();
+      }
+      setSealFinish('custom');
+    }
+
+    // Switch live preview between Letter View and Sealed Envelope
+    function setPreviewTab(tab) {
+      const letterBtn = document.getElementById('preview-tab-letter');
+      const envBtn = document.getElementById('preview-tab-envelope');
+      const letterPane = document.getElementById('print-area');
+      const envPane = document.getElementById('studio-envelope-pane');
+
+      if (tab === 'envelope') {
+        letterBtn.className = 'px-4 py-1.5 text-[10px] uppercase tracking-[0.16em] text-espresso hover:bg-ivory transition';
+        envBtn.className = 'px-4 py-1.5 text-[10px] uppercase tracking-[0.16em] bg-espresso-deep text-ivory transition';
+        letterPane.classList.add('hidden');
+        envPane.classList.remove('hidden');
+        envPane.classList.add('flex');
+      } else {
+        letterBtn.className = 'px-4 py-1.5 text-[10px] uppercase tracking-[0.16em] bg-espresso-deep text-ivory transition';
+        envBtn.className = 'px-4 py-1.5 text-[10px] uppercase tracking-[0.16em] text-espresso hover:bg-ivory transition';
+        envPane.classList.add('hidden');
+        envPane.classList.remove('flex');
+        letterPane.classList.remove('hidden');
+      }
+    }
+
+    // Toggle opening/closing animation on the studio envelope preview
+    function toggleStudioEnvelope() {
+      const wrap = document.getElementById('studio-env-wrapper');
+      if (!wrap) return;
+      isStudioEnvOpen = !isStudioEnvOpen;
+      if (isStudioEnvOpen) {
+        wrap.classList.remove('is-closed');
+        wrap.classList.add('is-open');
+      } else {
+        wrap.classList.remove('is-open');
+        wrap.classList.add('is-closed');
+      }
+    }
+
+    // Read form inputs into state and re-render studio preview
+    function syncAndRender() {
+      const subEl = document.getElementById('input-subtitle');
+      const recEl = document.getElementById('input-recipient');
+      const dtEl = document.getElementById('input-date');
+      const msgEl = document.getElementById('input-message');
+      const clsEl = document.getElementById('input-closing');
+      const sndEl = document.getElementById('input-sender');
+      const monEl = document.getElementById('input-monogram');
+
+      if (subEl) state.sub = subEl.value.trim();
+      if (recEl) state.rec = recEl.value.trim();
+      if (dtEl) state.dt = dtEl.value.trim();
+      if (msgEl) state.msg = msgEl.value;
+      if (clsEl) state.cls = clsEl.value.trim() || 'Warmly,';
+      if (sndEl) state.snd = sndEl.value.trim();
+      if (monEl) state.mon = monEl.value.trim().toUpperCase();
+
+      renderStudioPreview();
+    }
+
+    // Update all DOM elements in the studio letter & envelope preview
+    function renderStudioPreview() {
+      document.getElementById('prev-date').textContent = state.dt;
+      document.getElementById('prev-subtitle').textContent = state.sub;
+      document.getElementById('prev-recipient-line').textContent = state.rec ? `${state.rec},` : '';
+
+      const prevMsg = document.getElementById('prev-message');
+      prevMsg.textContent = state.msg;
+      prevMsg.className = `whitespace-pre-line text-espresso-deep mb-10 ${getFontClass(state.fnt)}`;
+
+      document.getElementById('prev-closing').textContent = state.cls;
+      document.getElementById('prev-sender').textContent = state.snd;
+      document.getElementById('prev-monogram-footer').textContent = state.mon;
+
+      // Studio envelope preview updates
+      document.getElementById('studio-env-date').textContent = state.dt;
+      document.getElementById('studio-env-subtitle').textContent = state.sub;
+      document.getElementById('studio-env-recipient').textContent = state.rec;
+      document.getElementById('studio-seal-monogram').textContent = state.mon;
+
+      const wrap = document.getElementById('studio-env-wrapper');
+      if (wrap) {
+        wrap.classList.remove('env-theme-kraft', 'env-theme-espresso', 'env-theme-alabaster');
+        wrap.classList.add(`env-theme-${state.thm}`);
+      }
+
+      const seal = document.getElementById('studio-wax-seal');
+      if (seal) {
+        applySealStyle(seal, state.sl, state.sc);
+      }
+    }
+
+    // ==========================================
+    // RECIPIENT VIEW
+    // ==========================================
+    function renderRecipientView() {
+      applySiteFont(state.fnt);
+      document.getElementById('rec-heading-name').textContent = state.rec;
+      document.getElementById('rec-plate-name').textContent = state.rec;
+      document.getElementById('rec-card-date').textContent = state.dt;
+      document.getElementById('rec-card-subtitle').textContent = state.sub;
+      document.getElementById('rec-seal-monogram').textContent = state.mon;
+
+      const wrap = document.getElementById('rec-env-wrapper');
+      wrap.classList.remove('env-theme-kraft', 'env-theme-espresso', 'env-theme-alabaster');
+      wrap.classList.add(`env-theme-${state.thm}`);
+
+      const seal = document.getElementById('rec-wax-seal');
+      applySealStyle(seal, state.sl, state.sc);
+
+      // Full letter
+      document.getElementById('rec-full-date').textContent = state.dt;
+      document.getElementById('rec-full-subtitle').textContent = state.sub;
+      document.getElementById('rec-full-recipient').textContent = `${state.rec},`;
+      const fullMsg = document.getElementById('rec-full-message');
+      fullMsg.textContent = state.msg;
+      fullMsg.className = `whitespace-pre-line text-espresso-deep mb-12 ${getFontClass(state.fnt)}`;
+      document.getElementById('rec-full-closing').textContent = state.cls;
+      document.getElementById('rec-full-sender').textContent = state.snd;
+      document.getElementById('rec-full-monogram').textContent = state.mon;
+    }
+
+    function openRecipientEnvelope() {
+      const wrap = document.getElementById('rec-env-wrapper');
+      if (wrap.classList.contains('is-open')) return;
+      wrap.classList.remove('is-closed');
+      wrap.classList.add('is-open');
+      document.getElementById('rec-prompt-text').textContent = 'Unsealing...';
+
+      setTimeout(() => {
+        document.getElementById('rec-envelope-stage').classList.add('hidden');
+        const letterStage = document.getElementById('rec-letter-stage');
+        letterStage.classList.remove('hidden');
+        letterStage.id = 'print-area-active';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 950);
+    }
+
+    function resealRecipientEnvelope() {
+      const letterStage = document.querySelector('#view-recipient > div:last-child');
+      letterStage.classList.add('hidden');
+      const envStage = document.getElementById('rec-envelope-stage');
+      envStage.classList.remove('hidden');
+      const wrap = document.getElementById('rec-env-wrapper');
+      wrap.classList.remove('is-open');
+      wrap.classList.add('is-closed');
+      document.getElementById('rec-prompt-text').textContent = 'Click the seal to open.';
+    }
+
+    function enterStudioMode() {
+      isRecipientMode = false;
+      if (window.location.hash.startsWith('#note=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      document.getElementById('view-recipient').classList.add('hidden');
+      document.getElementById('view-studio').classList.remove('hidden');
+      document.getElementById('header-btn-create').classList.add('hidden');
+      document.getElementById('header-btn-share').classList.remove('hidden');
+      syncAndRender();
+    }
+
+    // ==========================================
+    // SHARE & QR MODAL
+    // ==========================================
+    let qrScanStream = null;
+    let qrScanTimer = null;
+
+    function buildQRCodeInstance(container, url, size, correctLevel) {
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: url,
+        width: size,
+        height: size,
+        colorDark: '#1A1410',
+        colorLight: '#FFFFFF',
+        correctLevel
+      });
+    }
+
+    function openShareModal() {
+      if (!isRecipientMode) syncAndRender();
+      const url = getShareUrl();
+      const container = document.getElementById('qrcode-container');
+      const statusNote = document.getElementById('qr-status-note');
+
+      const level = url.length > 650 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M;
+      const qrSize = url.length > 1400 ? 220 : 196;
+
+      try {
+        buildQRCodeInstance(container, url, qrSize, level);
+        if (url.length > 2100) {
+          statusNote.textContent = `Long note (${url.length} chars) — tip: shorten message if a camera has trouble focusing.`;
+        } else {
+          statusNote.textContent = `Ready to scan · ${url.length} chars`;
+        }
+      } catch (e) {
+        container.innerHTML = '<p class="text-xs text-taupe p-4 text-center">Note is too long for a single QR code. Try shortening the message or use Copy Shareable Link.</p>';
+        statusNote.textContent = '';
+      }
+
+      document.getElementById('qr-caption').textContent = `${state.mon} · Scan to Unseal`;
+
+      const subject = encodeURIComponent(`${state.sub || 'Private Note'}${state.rec ? ` — For ${state.rec}` : ''}`);
+      const body = encodeURIComponent(`You have received a private note.\n\nOpen the sealed envelope here:\n${url}`);
+      document.getElementById('mailto-link').href = `mailto:?subject=${subject}&body=${body}`;
+
+      const modal = document.getElementById('share-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeShareModal() {
+      stopCameraScanTest();
+      const modal = document.getElementById('share-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function stopCameraScanTest() {
+      if (qrScanTimer) {
+        clearInterval(qrScanTimer);
+        qrScanTimer = null;
+      }
+      if (qrScanStream) {
+        qrScanStream.getTracks().forEach(track => track.stop());
+        qrScanStream = null;
+      }
+      const box = document.getElementById('qr-camera-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function toggleCameraScanTest() {
+      const box = document.getElementById('qr-camera-box');
+      const video = document.getElementById('qr-camera-video');
+      const resultEl = document.getElementById('qr-camera-result');
+
+      if (!box.classList.contains('hidden')) {
+        stopCameraScanTest();
+        return;
+      }
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera access not supported in this browser');
+        return;
+      }
+
+      if (typeof BarcodeDetector === 'undefined') {
+        showToast('Use your phone camera app to test scanning the QR code');
+        return;
+      }
+
+      try {
+        const detector = new BarcodeDetector({ formats: ['qr_code'] });
+        qrScanStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+        video.srcObject = qrScanStream;
+        await video.play();
+        resultEl.textContent = 'Point camera at the QR code...';
+        box.classList.remove('hidden');
+
+        qrScanTimer = setInterval(async () => {
+          if (video.readyState < 2) return;
+          try {
+            const barcodes = await detector.detect(video);
+            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+              resultEl.textContent = `Scanned: ${barcodes[0].rawValue}`;
+              showToast('QR Code verified & scannable');
+            }
+          } catch (_) {
+            // Ignore transient frame detection errors
+          }
+        }, 350);
+      } catch (err) {
+        stopCameraScanTest();
+        showToast('Could not open camera');
+      }
+    }
+
+    function copyShareLink() {
+      const url = getShareUrl();
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Shareable link copied');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadQRCode() {
+      const container = document.getElementById('qrcode-container');
+      const canvas = container.querySelector('canvas');
+      const img = container.querySelector('img');
+      const rawUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+      if (!rawUrl) return;
+
+      const exportImg = new Image();
+      exportImg.onload = () => {
+        const pad = 28;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = exportImg.width + pad * 2;
+        outCanvas.height = exportImg.height + pad * 2;
+        const ctx = outCanvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+        ctx.drawImage(exportImg, pad, pad, exportImg.width, exportImg.height);
+
+        const a = document.createElement('a');
+        a.href = outCanvas.toDataURL('image/png');
+        a.download = `note-${(state.rec || 'qr').toLowerCase().replace(/\s+/g, '-')}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('QR Code PNG downloaded');
+      };
+      exportImg.src = rawUrl;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('share-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'share-modal') closeShareModal();
+    });
+
+    // Keyboard accessibility for envelopes
+    ['studio-env-wrapper', 'rec-env-wrapper'].forEach(id => {
+      document.getElementById(id).addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          id === 'studio-env-wrapper' ? toggleStudioEnvelope() : openRecipientEnvelope();
+        }
+      });
+    });
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith('#note=')) {
+        const decoded = decodePayload(hash.replace('#note=', ''));
+        if (decoded && decoded.msg !== undefined) {
+          state = Object.assign(state, decoded);
+          isRecipientMode = true;
+          renderRecipientView();
+          document.getElementById('view-studio').classList.add('hidden');
+          document.getElementById('view-recipient').classList.remove('hidden');
+          document.getElementById('header-btn-share').classList.add('hidden');
+          document.getElementById('header-btn-create').classList.remove('hidden');
+          return;
+        }
+      }
+      syncAndRender();
+      applySiteFont(state.fnt);
+      setFontStyle(state.fnt);
+    });
+  </script>
+</body>
+</html>
