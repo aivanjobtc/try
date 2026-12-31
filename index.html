@@ -3,7 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>AIVAN JOB T. CASTAÑEDA</title>
+  <meta name="description" content="Create, customize, and share private digital notes inside an interactive sealed envelope with QR codes by Aivan Job T. Castañeda." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIVAN JOB T. CASTAÑEDA" />
+  <meta property="og:description" content="Create, customize, and share private digital notes inside an interactive sealed envelope with QR codes." />
+  <link rel="canonical" href="https://aivanjobtc.github.io/try/" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AIVAN JOB T. CASTAÑEDA",
+      "description": "Create, customize, and share private digital notes inside an interactive sealed envelope with QR codes.",
+      "url": "https://aivanjobtc.github.io/try/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "author": {
+        "@type": "Person",
+        "name": "Aivan Job T. Castañeda"
+      }
+    }
+  </script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cormorant Garamond, Cinzel, Inter, Courier Prime, Great Vibes / Dancing Script -->
@@ -595,9 +618,16 @@
 
         <!-- LEFT COLUMN: Compose Studio Controls -->
         <section class="no-print lg:col-span-5 bg-white border border-taupe/20 p-6 sm:p-8 space-y-6">
-          <div class="border-b border-taupe/15 pb-4">
-            <p class="font-display text-[10px] tracking-[0.25em] uppercase text-brass-dark">Stationery Details</p>
-            <h2 class="font-serif text-2xl text-espresso-deep mt-1">Compose Your Note</h2>
+          <div class="border-b border-taupe/15 pb-4 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p class="font-display text-[10px] tracking-[0.25em] uppercase text-brass-dark">Stationery Details</p>
+              <h2 class="font-serif text-2xl text-espresso-deep mt-1">Compose Your Note</h2>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="resetDraftState()" title="Clear All Fields" class="px-2.5 py-1.5 text-[10px] uppercase tracking-[0.14em] border border-taupe/30 hover:border-brass text-taupe hover:text-espresso-deep transition">
+                Clear
+              </button>
+            </div>
           </div>
 
           <!-- Form Inputs -->
@@ -625,7 +655,10 @@
             </div>
 
             <div>
-              <label for="input-message" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Letter Message</label>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-message" class="block text-[10px] uppercase tracking-[0.18em] text-taupe">Letter Message</label>
+                <span id="message-metrics" class="font-mono text-[10px] text-taupe/85">0 words · 0 chars · &lt;1 min read</span>
+              </div>
               <textarea id="input-message" rows="6" oninput="syncAndRender()"
                 placeholder="Write your message here..."
                 class="studio-input px-3.5 py-3 text-sm font-serif text-base leading-relaxed resize-y"></textarea>
@@ -633,16 +666,16 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="input-closing" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Closing Salutation</label>
-                <input id="input-closing" type="text" value="Warmly," oninput="syncAndRender()"
-                  placeholder="e.g., Warmly,"
-                  class="studio-input px-3.5 py-2.5 text-sm font-serif italic text-base" />
-              </div>
-              <div>
                 <label for="input-sender" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Sender Name</label>
                 <input id="input-sender" type="text" value="" oninput="syncAndRender()"
                   placeholder="Your name"
                   class="studio-input px-3.5 py-2.5 text-sm font-serif text-base" />
+              </div>
+              <div>
+                <label for="input-passcode" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Note Passcode (Optional)</label>
+                <input id="input-passcode" type="password" maxlength="24" autocomplete="off" value="" oninput="syncAndRender()"
+                  placeholder="Lock shared link with PIN"
+                  class="studio-input px-3.5 py-2.5 text-xs font-mono tracking-wider" />
               </div>
             </div>
           </div>
@@ -712,13 +745,19 @@
           </div>
 
           <!-- Action Footer -->
-          <div class="pt-4 border-t border-taupe/15 flex flex-col sm:flex-row gap-2.5">
-            <button type="button" onclick="openShareModal()" class="flex-1 py-3 bg-espresso-deep hover:bg-espresso text-ivory text-[11px] uppercase tracking-[0.18em] transition">
-              Send or Scan QR Code
-            </button>
-            <button type="button" onclick="window.print()" class="px-5 py-3 bg-white border border-taupe/35 hover:border-brass text-espresso text-[11px] uppercase tracking-[0.18em] transition">
-              Print
-            </button>
+          <div class="pt-4 border-t border-taupe/15 space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" onclick="openShareModal()" class="flex-1 py-3 bg-espresso-deep hover:bg-espresso text-ivory text-[11px] uppercase tracking-[0.18em] transition">
+                Send or Scan QR Code
+              </button>
+              <button type="button" onclick="window.print()" class="px-5 py-3 bg-white border border-taupe/35 hover:border-brass text-espresso text-[11px] uppercase tracking-[0.18em] transition">
+                Print
+              </button>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[10px] text-taupe">
+              <span id="draft-save-status" class="tracking-[0.12em] uppercase">Auto-saved locally</span>
+              <input id="input-import-json" type="file" accept="application/json,.json" class="hidden" />
+            </div>
           </div>
         </section>
 
@@ -870,6 +909,23 @@
         <p id="rec-prompt-text" class="text-[11px] uppercase tracking-[0.24em] text-taupe mt-4">Click the seal to open.</p>
       </div>
 
+      <!-- Optional Passcode Lock Gate -->
+      <div id="rec-lock-stage" class="hidden w-full max-w-md bg-white border border-brass/40 p-7 sm:p-8 text-center fade-in">
+        <p class="font-display text-[10px] tracking-[0.26em] uppercase text-brass-dark mb-1">Protected Note</p>
+        <h3 class="font-serif text-2xl text-espresso-deep mb-2">Enter Passcode to Unseal</h3>
+        <p class="text-xs text-taupe mb-5">This note was locked by the sender before sharing.</p>
+        <div class="space-y-3">
+          <input id="input-unlock-passcode" type="password" maxlength="24" autocomplete="off"
+            placeholder="Enter passcode..."
+            onkeydown="if (event.key === 'Enter') unlockRecipientNote();"
+            class="studio-input px-4 py-2.5 text-center font-mono text-sm tracking-widest" />
+          <p id="rec-lock-error" class="hidden text-xs text-red-700"></p>
+          <button type="button" onclick="unlockRecipientNote()" class="w-full py-3 bg-espresso-deep hover:bg-espresso text-ivory text-[11px] uppercase tracking-[0.18em] transition">
+            Unlock &amp; Reveal Envelope
+          </button>
+        </div>
+      </div>
+
       <!-- Revealed Recipient Letter View -->
       <div id="rec-letter-stage" class="hidden w-full max-w-2xl fade-in">
         <div class="stationery-card p-3 sm:p-5">
@@ -988,22 +1044,252 @@
 
   <script>
     // Default stationery state for any visitor
-    let state = {
+    const DEFAULT_STATE = Object.freeze({
       sub: '',
       rec: '',
       dt: '',
       msg: '',
-      cls: 'Warmly,',
+      cls: '',
       snd: '',
       mon: '',
+      pin: '',
       thm: 'kraft',
       fnt: 'arial',
       sl: 'brass',
       sc: '#6B4423'
-    };
+    });
+
+    let state = { ...DEFAULT_STATE };
 
     let isStudioEnvOpen = false;
     let isRecipientMode = false;
+    let isRecipientUnlocked = true;
+    let encryptedSharePayload = null;
+    let unlockAttempts = 0;
+    let unlockLockoutUntil = 0;
+    let qrCameraStream = null;
+    let qrScanRafId = null;
+    const DRAFT_STORAGE_KEY = 'aivan_castaneda_note_draft_v1';
+    const ALLOWED_THEMES = new Set(['kraft', 'espresso', 'alabaster']);
+    const ALLOWED_FONTS = new Set(['arial', 'georgia', 'handwrite']);
+    const ALLOWED_SEALS = new Set(['brass', 'espresso', 'burgundy', 'ivory', 'custom']);
+    const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+    const PBKDF2_ITERATIONS = 150000;
+
+    function getFontClass(fnt) {
+      if (fnt === 'georgia') return 'font-style-georgia';
+      if (fnt === 'handwrite') return 'font-style-handwrite';
+      return 'font-style-arial';
+    }
+
+    function sanitizeText(value, maxLen, allowNewlines) {
+      if (typeof value !== 'string') return '';
+      let clean = value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+      if (!allowNewlines) {
+        clean = clean.replace(/[\r\n]+/g, ' ');
+      }
+      return clean.slice(0, maxLen);
+    }
+
+    function sanitizeHexColor(hex) {
+      if (typeof hex !== 'string') return '#6B4423';
+      const trimmed = hex.trim();
+      return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmed) ? trimmed : '#6B4423';
+    }
+
+    function normalizeNoteState(raw) {
+      const safe = { ...DEFAULT_STATE };
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return safe;
+      Object.keys(DEFAULT_STATE).forEach((key) => {
+        if (FORBIDDEN_KEYS.has(key) || !Object.prototype.hasOwnProperty.call(raw, key)) return;
+        const val = raw[key];
+        if (key === 'msg') {
+          safe.msg = sanitizeText(val, 25000, true);
+        } else if (key === 'mon') {
+          safe.mon = sanitizeText(val, 4, false).toUpperCase();
+        } else if (key === 'pin') {
+          safe.pin = sanitizeText(val, 24, false);
+        } else if (key === 'thm') {
+          safe.thm = ALLOWED_THEMES.has(val) ? val : 'kraft';
+        } else if (key === 'fnt') {
+          safe.fnt = ALLOWED_FONTS.has(val) ? val : 'arial';
+        } else if (key === 'sl') {
+          safe.sl = ALLOWED_SEALS.has(val) ? val : 'brass';
+        } else if (key === 'sc') {
+          safe.sc = sanitizeHexColor(val);
+        } else if (typeof val === 'string') {
+          const limit = key === 'sub' || key === 'rec' || key === 'snd' || key === 'cls' ? 160 : 80;
+          safe[key] = sanitizeText(val, limit, false);
+        }
+      });
+      return safe;
+    }
+
+    function hashPasscode(pin) {
+      const str = String(pin || '');
+      let h1 = 0x811c9dc5;
+      for (let i = 0; i < str.length; i++) {
+        h1 ^= str.charCodeAt(i);
+        h1 = Math.imul(h1, 0x01000193);
+      }
+      return (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function bytesToBase64Url(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binary)
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+    }
+
+    function base64UrlToBytes(str) {
+      let base64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+      if (!/^[A-Za-z0-9+/=]+$/.test(base64)) return null;
+      while (base64.length % 4) {
+        base64 += '=';
+      }
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    async function deriveAesKey(passcode, saltBytes) {
+      const enc = new TextEncoder();
+      const keyMaterial = await window.crypto.subtle.importKey(
+        'raw',
+        enc.encode(passcode),
+        'PBKDF2',
+        false,
+        ['deriveKey']
+      );
+      return window.crypto.subtle.deriveKey(
+        {
+          name: 'PBKDF2',
+          salt: saltBytes,
+          iterations: PBKDF2_ITERATIONS,
+          hash: 'SHA-256'
+        },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function encryptNoteForShare(noteObj, passcode) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Web Crypto unavailable');
+      }
+      const salt = window.crypto.getRandomValues(new Uint8Array(16));
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const key = await deriveAesKey(passcode, salt);
+      const encoded = new TextEncoder().encode(JSON.stringify(noteObj));
+      const cipherBuffer = await window.crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        encoded
+      );
+      return {
+        enc: 1,
+        s: bytesToBase64Url(salt),
+        iv: bytesToBase64Url(iv),
+        ct: bytesToBase64Url(new Uint8Array(cipherBuffer))
+      };
+    }
+
+    async function decryptNoteFromShare(envelopeObj, passcode) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Web Crypto unavailable');
+      }
+      const salt = base64UrlToBytes(envelopeObj.s);
+      const iv = base64UrlToBytes(envelopeObj.iv);
+      const ct = base64UrlToBytes(envelopeObj.ct);
+      if (!salt || !iv || !ct || salt.length !== 16 || iv.length !== 12 || ct.length < 17) {
+        throw new Error('Malformed encrypted payload');
+      }
+      const key = await deriveAesKey(passcode, salt);
+      const plainBuffer = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        ct
+      );
+      const parsed = JSON.parse(new TextDecoder().decode(plainBuffer));
+      return normalizeNoteState(parsed);
+    }
+
+    function saveDraftToStorage() {
+      try {
+        const draftToSave = normalizeNoteState(state);
+        localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draftToSave));
+        const statusEl = document.getElementById('draft-save-status');
+        if (statusEl) statusEl.textContent = 'Auto-saved locally';
+      } catch (_) {
+        // Ignore storage quota or private mode restrictions
+      }
+    }
+
+    function loadDraftFromStorage() {
+      try {
+        const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = normalizeNoteState(parsed);
+          const fields = {
+            'input-subtitle': state.sub || '',
+            'input-recipient': state.rec || '',
+            'input-date': state.dt || '',
+            'input-message': state.msg || '',
+            'input-sender': state.snd || '',
+            'input-monogram': state.mon || '',
+            'input-passcode': state.pin || ''
+          };
+          Object.entries(fields).forEach(([id, val]) => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+          });
+          if (state.sc) {
+            const colorInput = document.getElementById('input-custom-seal-color');
+            const hexLabel = document.getElementById('custom-seal-hex');
+            if (colorInput) colorInput.value = state.sc;
+            if (hexLabel) hexLabel.textContent = state.sc.toUpperCase();
+          }
+        }
+      } catch (_) {
+        // Ignore malformed local storage data
+      }
+    }
+
+    function resetDraftState() {
+      state = { ...DEFAULT_STATE };
+      ['input-subtitle', 'input-recipient', 'input-date', 'input-message', 'input-sender', 'input-monogram', 'input-passcode'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      try { localStorage.removeItem(DRAFT_STORAGE_KEY); } catch (_) {}
+      setEnvelopeTheme('kraft');
+      setSealFinish('brass');
+      setFontStyle('arial');
+      syncAndRender();
+      showToast('Draft cleared');
+    }
+
+    function updateMessageMetrics(text) {
+      const metricsEl = document.getElementById('message-metrics');
+      if (!metricsEl) return;
+      const trimmed = (text || '').trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const chars = (text || '').length;
+      const mins = Math.max(1, Math.ceil(words / 200));
+      metricsEl.textContent = `${words} ${words === 1 ? 'word' : 'words'} · ${chars} chars · ${words ? `${mins} min read` : '0 min read'}`;
+    }
 
     // Encode and decode note payload safely for URL hash sharing (compact URL-safe base64)
     function encodePayload(obj) {
@@ -1025,10 +1311,11 @@
 
     function decodePayload(encoded) {
       try {
-        if (!encoded) return null;
+        if (!encoded || typeof encoded !== 'string' || encoded.length > 65000) return null;
         let base64 = decodeURIComponent(encoded)
           .replace(/-/g, '+')
           .replace(/_/g, '/');
+        if (!/^[A-Za-z0-9+/=]+$/.test(base64)) return null;
         while (base64.length % 4) {
           base64 += '=';
         }
@@ -1038,14 +1325,19 @@
           bytes[i] = binary.charCodeAt(i);
         }
         const jsonStr = new TextDecoder().decode(bytes);
-        return JSON.parse(jsonStr);
+        const rawObj = JSON.parse(jsonStr);
+        return normalizeNoteState(rawObj);
       } catch (e) {
         return null;
       }
     }
 
     function getCompactShareState() {
-      const compact = { ...state };
+      const compact = normalizeNoteState(state);
+      if (compact.pin) {
+        compact.ph = hashPasscode(compact.pin);
+      }
+      delete compact.pin;
       if (compact.sl !== 'custom') {
         delete compact.sc;
       }
@@ -1054,15 +1346,23 @@
 
     // Color helpers for realistic 3D custom wax seals
     function hexToRgb(hex) {
-      const clean = (hex || '#6B4423').replace('#', '').trim();
-      const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+      const clean = sanitizeHexColor(hex).replace('#', '').trim();
+      const full = clean.length === 3
+        ? clean.split('').map((ch) => ch + ch).join('')
+        : clean;
       const num = parseInt(full, 16);
-      if (Number.isNaN(num)) return { r: 107, g: 68, b: 35 };
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function clamp(val) {
+      return Math.max(0, Math.min(255, Math.round(val)));
     }
 
     function adjustRgb(rgb, factor) {
-      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
       if (factor >= 0) {
         return {
           r: clamp(rgb.r + (255 - rgb.r) * factor),
@@ -1104,10 +1404,18 @@
       return `${base}#note=${encodePayload(getCompactShareState())}`;
     }
 
-    function getFontClass(fnt) {
-      if (fnt === 'georgia') return 'font-style-georgia';
-      if (fnt === 'handwrite') return 'font-style-handwrite';
-      return 'font-style-arial';
+    async function buildShareUrl() {
+      const base = window.location.href.split('#')[0];
+      const cleanState = getCompactShareState();
+      const passcode = String(state.pin || '');
+      delete cleanState.pin;
+      delete cleanState.ph;
+
+      if (passcode) {
+        const encrypted = await encryptNoteForShare(cleanState, passcode);
+        return `${base}#note=${encodePayload(encrypted)}`;
+      }
+      return `${base}#note=${encodePayload(cleanState)}`;
     }
 
     function applySiteFont(fnt) {
@@ -1180,7 +1488,7 @@
 
     // Custom wax seal hex color handler
     function setCustomSealColor(hexValue) {
-      state.sc = hexValue || '#6B4423';
+      state.sc = sanitizeHexColor(hexValue);
       state.sl = 'custom';
       const hexLabel = document.getElementById('custom-seal-hex');
       if (hexLabel) {
@@ -1227,23 +1535,29 @@
 
     // Read form inputs into state and re-render studio preview
     function syncAndRender() {
-      const subEl = document.getElementById('input-subtitle');
-      const recEl = document.getElementById('input-recipient');
-      const dtEl = document.getElementById('input-date');
-      const msgEl = document.getElementById('input-message');
-      const clsEl = document.getElementById('input-closing');
-      const sndEl = document.getElementById('input-sender');
-      const monEl = document.getElementById('input-monogram');
+      try {
+        const subEl = document.getElementById('input-subtitle');
+        const recEl = document.getElementById('input-recipient');
+        const dtEl = document.getElementById('input-date');
+        const msgEl = document.getElementById('input-message');
+        const sndEl = document.getElementById('input-sender');
+        const monEl = document.getElementById('input-monogram');
+        const pinEl = document.getElementById('input-passcode');
 
-      if (subEl) state.sub = subEl.value.trim();
-      if (recEl) state.rec = recEl.value.trim();
-      if (dtEl) state.dt = dtEl.value.trim();
-      if (msgEl) state.msg = msgEl.value;
-      if (clsEl) state.cls = clsEl.value.trim() || 'Warmly,';
-      if (sndEl) state.snd = sndEl.value.trim();
-      if (monEl) state.mon = monEl.value.trim().toUpperCase();
+        if (subEl) state.sub = sanitizeText(subEl.value, 160, false).trim();
+        if (recEl) state.rec = sanitizeText(recEl.value, 160, false).trim();
+        if (dtEl) state.dt = sanitizeText(dtEl.value, 80, false).trim();
+        if (msgEl) state.msg = sanitizeText(msgEl.value, 25000, true);
+        if (sndEl) state.snd = sanitizeText(sndEl.value, 160, false).trim();
+        if (monEl) state.mon = sanitizeText(monEl.value, 4, false).trim().toUpperCase();
+        if (pinEl) state.pin = sanitizeText(pinEl.value, 24, false);
 
-      renderStudioPreview();
+        updateMessageMetrics(state.msg);
+        saveDraftToStorage();
+        renderStudioPreview();
+      } catch (_) {
+        showToast('Could not update preview');
+      }
     }
 
     // Update all DOM elements in the studio letter & envelope preview
@@ -1309,6 +1623,13 @@
     }
 
     function openRecipientEnvelope() {
+      if (!isRecipientUnlocked) {
+        document.getElementById('rec-envelope-stage').classList.add('hidden');
+        document.getElementById('rec-lock-stage').classList.remove('hidden');
+        const input = document.getElementById('input-unlock-passcode');
+        if (input) input.focus();
+        return;
+      }
       const wrap = document.getElementById('rec-env-wrapper');
       if (wrap.classList.contains('is-open')) return;
       wrap.classList.remove('is-closed');
@@ -1324,103 +1645,201 @@
       }, 950);
     }
 
+    function unlockRecipientNote() {
+      const input = document.getElementById('input-unlock-passcode');
+      const errEl = document.getElementById('rec-lock-error');
+      const now = Date.now();
+
+      if (now < unlockLockoutUntil) {
+        const secsLeft = Math.ceil((unlockLockoutUntil - now) / 1000);
+        if (errEl) {
+          errEl.textContent = `Too many attempts. Wait ${secsLeft}s before trying again.`;
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const entered = input ? input.value : '';
+      if (!entered) {
+        if (errEl) {
+          errEl.textContent = 'Please enter the passcode.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (encryptedSharePayload) {
+        decryptNoteFromShare(encryptedSharePayload, entered)
+          .then((decryptedState) => {
+            unlockAttempts = 0;
+            unlockLockoutUntil = 0;
+            state = decryptedState;
+            isRecipientUnlocked = true;
+            if (errEl) errEl.classList.add('hidden');
+            document.getElementById('rec-lock-stage').classList.add('hidden');
+            renderRecipientView();
+            document.getElementById('rec-envelope-stage').classList.remove('hidden');
+            openRecipientEnvelope();
+          })
+          .catch(() => {
+            unlockAttempts += 1;
+            if (unlockAttempts >= 4) {
+              unlockLockoutUntil = Date.now() + Math.min(60000, unlockAttempts * 5000);
+            }
+            if (errEl) {
+              errEl.textContent = Date.now() < unlockLockoutUntil
+                ? 'Incorrect passcode. Temporary cooldown active.'
+                : 'Incorrect passcode. Please try again.';
+              errEl.classList.remove('hidden');
+            }
+          });
+        return;
+      }
+
+      const expectedHash = state._expectedPinHash || '';
+      if (!expectedHash || hashPasscode(entered) === expectedHash) {
+        unlockAttempts = 0;
+        isRecipientUnlocked = true;
+        if (errEl) errEl.classList.add('hidden');
+        document.getElementById('rec-lock-stage').classList.add('hidden');
+        document.getElementById('rec-envelope-stage').classList.remove('hidden');
+        openRecipientEnvelope();
+      } else if (errEl) {
+        unlockAttempts += 1;
+        if (unlockAttempts >= 4) {
+          unlockLockoutUntil = Date.now() + Math.min(60000, unlockAttempts * 5000);
+        }
+        errEl.textContent = 'Incorrect passcode. Please try again.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
     function resealRecipientEnvelope() {
-      const letterStage = document.querySelector('#view-recipient > div:last-child');
-      letterStage.classList.add('hidden');
-      const envStage = document.getElementById('rec-envelope-stage');
-      envStage.classList.remove('hidden');
+      const letterStage = document.getElementById('print-area-active') || document.getElementById('rec-letter-stage');
+      if (letterStage) {
+        letterStage.classList.add('hidden');
+        letterStage.id = 'rec-letter-stage';
+      }
       const wrap = document.getElementById('rec-env-wrapper');
-      wrap.classList.remove('is-open');
-      wrap.classList.add('is-closed');
-      document.getElementById('rec-prompt-text').textContent = 'Click the seal to open.';
+      if (wrap) {
+        wrap.classList.remove('is-open');
+        wrap.classList.add('is-closed');
+      }
+      const promptEl = document.getElementById('rec-prompt-text');
+      if (promptEl) promptEl.textContent = 'Click the seal to open.';
+      document.getElementById('rec-envelope-stage').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function enterStudioMode() {
       isRecipientMode = false;
-      if (window.location.hash.startsWith('#note=')) {
+      try {
         history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (_) {
+        window.location.hash = '';
       }
+      const letterStage = document.getElementById('print-area-active') || document.getElementById('rec-letter-stage');
+      if (letterStage) {
+        letterStage.classList.add('hidden');
+        letterStage.id = 'rec-letter-stage';
+      }
+      document.getElementById('rec-lock-stage').classList.add('hidden');
+      document.getElementById('rec-envelope-stage').classList.remove('hidden');
       document.getElementById('view-recipient').classList.add('hidden');
       document.getElementById('view-studio').classList.remove('hidden');
       document.getElementById('header-btn-create').classList.add('hidden');
       document.getElementById('header-btn-share').classList.remove('hidden');
+      loadDraftFromStorage();
       syncAndRender();
+      applySiteFont(state.fnt);
+      setFontStyle(state.fnt);
+      setEnvelopeTheme(state.thm || 'kraft');
+      setSealFinish(state.sl || 'brass');
     }
 
-    // ==========================================
-    // SHARE & QR MODAL
-    // ==========================================
-    let qrScanStream = null;
-    let qrScanTimer = null;
-
-    function buildQRCodeInstance(container, url, size, correctLevel) {
-      container.innerHTML = '';
-      new QRCode(container, {
-        text: url,
-        width: size,
-        height: size,
-        colorDark: '#1A1410',
-        colorLight: '#FFFFFF',
-        correctLevel
-      });
-    }
-
-    function openShareModal() {
-      if (!isRecipientMode) syncAndRender();
-      const url = getShareUrl();
-      const container = document.getElementById('qrcode-container');
+    async function openShareModal() {
+      syncAndRender();
+      const modal = document.getElementById('share-modal');
+      const qrContainer = document.getElementById('qrcode-container');
       const statusNote = document.getElementById('qr-status-note');
+      const mailtoLink = document.getElementById('mailto-link');
 
-      const level = url.length > 650 ? QRCode.CorrectLevel.L : QRCode.CorrectLevel.M;
-      const qrSize = url.length > 1400 ? 220 : 196;
-
+      let shareUrl = '';
       try {
-        buildQRCodeInstance(container, url, qrSize, level);
-        if (url.length > 2100) {
-          statusNote.textContent = `Long note (${url.length} chars) — tip: shorten message if a camera has trouble focusing.`;
-        } else {
-          statusNote.textContent = `Ready to scan · ${url.length} chars`;
-        }
-      } catch (e) {
-        container.innerHTML = '<p class="text-xs text-taupe p-4 text-center">Note is too long for a single QR code. Try shortening the message or use Copy Shareable Link.</p>';
-        statusNote.textContent = '';
+        shareUrl = await buildShareUrl();
+      } catch (_) {
+        shareUrl = getShareUrl();
       }
 
-      document.getElementById('qr-caption').textContent = `${state.mon} · Scan to Unseal`;
+      if (qrContainer) {
+        qrContainer.innerHTML = '';
+        if (typeof QRCode !== 'undefined') {
+          try {
+            new QRCode(qrContainer, {
+              text: shareUrl,
+              width: 184,
+              height: 184,
+              colorDark: '#2A201A',
+              colorLight: '#FFFFFF',
+              correctLevel: QRCode.CorrectLevel.M
+            });
+          } catch (_) {
+            qrContainer.textContent = 'Note is too long for a single QR code; copy the shareable link instead.';
+          }
+        }
+      }
 
-      const subject = encodeURIComponent(`${state.sub || 'Private Note'}${state.rec ? ` — For ${state.rec}` : ''}`);
-      const body = encodeURIComponent(`You have received a private note.\n\nOpen the sealed envelope here:\n${url}`);
-      document.getElementById('mailto-link').href = `mailto:?subject=${subject}&body=${body}`;
+      if (statusNote) {
+        statusNote.textContent = state.pin
+          ? 'Encrypted with AES-256-GCM + PBKDF2 in your link.'
+          : (shareUrl.length > 2400 ? 'Long note: link works best when copied directly.' : 'Ready to scan or share.');
+      }
 
-      const modal = document.getElementById('share-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (mailtoLink) {
+        const subject = encodeURIComponent(state.sub || `A Note${state.rec ? ` for ${state.rec}` : ''}`);
+        const body = encodeURIComponent(`Open your note here:\n${shareUrl}`);
+        mailtoLink.href = `mailto:?subject=${subject}&body=${body}`;
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
     }
 
     function closeShareModal() {
       stopCameraScanTest();
       const modal = document.getElementById('share-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     }
 
     function stopCameraScanTest() {
-      if (qrScanTimer) {
-        clearInterval(qrScanTimer);
-        qrScanTimer = null;
+      if (qrScanRafId) {
+        cancelAnimationFrame(qrScanRafId);
+        qrScanRafId = null;
       }
-      if (qrScanStream) {
-        qrScanStream.getTracks().forEach(track => track.stop());
-        qrScanStream = null;
+      if (qrCameraStream) {
+        qrCameraStream.getTracks().forEach((track) => track.stop());
+        qrCameraStream = null;
+      }
+      const video = document.getElementById('qr-camera-video');
+      if (video) {
+        video.srcObject = null;
       }
       const box = document.getElementById('qr-camera-box');
-      if (box) box.classList.add('hidden');
+      if (box) {
+        box.classList.add('hidden');
+      }
     }
 
     async function toggleCameraScanTest() {
       const box = document.getElementById('qr-camera-box');
       const video = document.getElementById('qr-camera-video');
       const resultEl = document.getElementById('qr-camera-result');
+      if (!box || !video || !resultEl) return;
 
       if (!box.classList.contains('hidden')) {
         stopCameraScanTest();
@@ -1428,48 +1847,69 @@
       }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('Camera access not supported in this browser');
-        return;
-      }
-
-      if (typeof BarcodeDetector === 'undefined') {
-        showToast('Use your phone camera app to test scanning the QR code');
+        box.classList.remove('hidden');
+        resultEl.textContent = 'Camera access is not supported in this browser.';
         return;
       }
 
       try {
-        const detector = new BarcodeDetector({ formats: ['qr_code'] });
-        qrScanStream = await navigator.mediaDevices.getUserMedia({
+        qrCameraStream = await navigator.mediaDevices.getUserMedia({
           video: { facingMode: { ideal: 'environment' } },
           audio: false
         });
-        video.srcObject = qrScanStream;
+        video.srcObject = qrCameraStream;
         await video.play();
-        resultEl.textContent = 'Point camera at the QR code...';
         box.classList.remove('hidden');
+        resultEl.textContent = 'Point camera at a QR code...';
 
-        qrScanTimer = setInterval(async () => {
-          if (video.readyState < 2) return;
-          try {
-            const barcodes = await detector.detect(video);
-            if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
-              resultEl.textContent = `Scanned: ${barcodes[0].rawValue}`;
-              showToast('QR Code verified & scannable');
+        if ('BarcodeDetector' in window) {
+          const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+          const scanFrame = async () => {
+            if (!qrCameraStream || video.paused || video.ended) return;
+            try {
+              const codes = await detector.detect(video);
+              if (codes && codes.length > 0 && codes[0].rawValue) {
+                resultEl.textContent = `Detected: ${codes[0].rawValue}`;
+                showToast('QR code scanned');
+                return;
+              }
+            } catch (_) {
+              // Continue scanning next frame
             }
-          } catch (_) {
-            // Ignore transient frame detection errors
-          }
-        }, 350);
-      } catch (err) {
-        stopCameraScanTest();
-        showToast('Could not open camera');
+            qrScanRafId = requestAnimationFrame(scanFrame);
+          };
+          qrScanRafId = requestAnimationFrame(scanFrame);
+        } else {
+          resultEl.textContent = 'Camera preview active (use your phone camera app to scan QR codes).';
+        }
+      } catch (_) {
+        box.classList.remove('hidden');
+        resultEl.textContent = 'Camera permission denied or unavailable.';
       }
     }
 
-    function copyShareLink() {
-      const url = getShareUrl();
+    async function copyShareLink() {
+      let url = '';
+      try {
+        url = await buildShareUrl();
+      } catch (_) {
+        url = getShareUrl();
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(() => {
+          showToast('Shareable link copied');
+        }).catch(() => {
+          fallbackCopyText(url);
+        });
+        return;
+      }
+      fallbackCopyText(url);
+    }
+
+    function fallbackCopyText(text) {
       const ta = document.createElement('textarea');
-      ta.value = url;
+      ta.value = text;
+      ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -1528,6 +1968,19 @@
       if (e.target.id === 'share-modal') closeShareModal();
     });
 
+    // Global pro keyboard shortcuts: Esc closes modal, Ctrl/Cmd+S opens Share & QR
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('share-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeShareModal();
+        }
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        openShareModal();
+      }
+    });
+
     // Keyboard accessibility for envelopes
     ['studio-env-wrapper', 'rec-env-wrapper'].forEach(id => {
       document.getElementById(id).addEventListener('keydown', (e) => {
@@ -1540,23 +1993,58 @@
 
     // Boot
     window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash;
-      if (hash && hash.startsWith('#note=')) {
-        const decoded = decodePayload(hash.replace('#note=', ''));
-        if (decoded && decoded.msg !== undefined) {
-          state = Object.assign(state, decoded);
-          isRecipientMode = true;
-          renderRecipientView();
-          document.getElementById('view-studio').classList.add('hidden');
-          document.getElementById('view-recipient').classList.remove('hidden');
-          document.getElementById('header-btn-share').classList.add('hidden');
-          document.getElementById('header-btn-create').classList.remove('hidden');
-          return;
+      try {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith('#note=')) {
+          const rawEncoded = hash.replace('#note=', '');
+          let rawJsonObj = null;
+          try {
+            let b64 = decodeURIComponent(rawEncoded).replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            rawJsonObj = JSON.parse(new TextDecoder().decode(bytes));
+          } catch (_) {}
+
+          if (rawJsonObj && rawJsonObj.enc === 1 && typeof rawJsonObj.s === 'string' && typeof rawJsonObj.iv === 'string' && typeof rawJsonObj.ct === 'string') {
+            encryptedSharePayload = rawJsonObj;
+            isRecipientUnlocked = false;
+            isRecipientMode = true;
+            document.getElementById('view-studio').classList.add('hidden');
+            document.getElementById('view-recipient').classList.remove('hidden');
+            document.getElementById('rec-envelope-stage').classList.add('hidden');
+            document.getElementById('rec-lock-stage').classList.remove('hidden');
+            document.getElementById('header-btn-share').classList.add('hidden');
+            document.getElementById('header-btn-create').classList.remove('hidden');
+            const unlockInput = document.getElementById('input-unlock-passcode');
+            if (unlockInput) unlockInput.focus();
+            return;
+          }
+
+          const decoded = decodePayload(rawEncoded);
+          if (decoded && decoded.msg !== undefined) {
+            state = decoded;
+            state._expectedPinHash = rawJsonObj && typeof rawJsonObj.ph === 'string' ? rawJsonObj.ph : '';
+            isRecipientUnlocked = !state._expectedPinHash;
+            isRecipientMode = true;
+            renderRecipientView();
+            document.getElementById('view-studio').classList.add('hidden');
+            document.getElementById('view-recipient').classList.remove('hidden');
+            document.getElementById('header-btn-share').classList.add('hidden');
+            document.getElementById('header-btn-create').classList.remove('hidden');
+            return;
+          }
         }
+        loadDraftFromStorage();
+        syncAndRender();
+        applySiteFont(state.fnt);
+        setFontStyle(state.fnt);
+        setEnvelopeTheme(state.thm || 'kraft');
+        setSealFinish(state.sl || 'brass');
+      } catch (_) {
+        showToast('Loaded default stationery');
       }
-      syncAndRender();
-      applySiteFont(state.fnt);
-      setFontStyle(state.fnt);
     });
   </script>
 </body>
