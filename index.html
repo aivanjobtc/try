@@ -7,10 +7,10 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <title>Keepsake</title>
-  <meta name="description" content="Create, customize, and share private digital notes inside an interactive sealed envelope with QR codes by Aivan Job T. Castañeda." />
+  <meta name="description" content="Create, customize, and share private digital notes inside an interactive sealed envelope with QR codes with Keepsake." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Keepsake"
+  <meta property="og:title" content="Keepsake" />
   <meta property="og:description" content="Create, customize, and share private digital notes inside an interactive sealed envelope with QR codes." />
   <link rel="canonical" href="https://aivanjobtc.github.io/try/" />
   <script type="application/ld+json">
@@ -24,7 +24,7 @@
       "operatingSystem": "Any",
       "author": {
         "@type": "Person",
-        "name": "Aivan Job T. Castañeda"
+        "name": "Keepsake"
       }
     }
   </script>
@@ -33,7 +33,7 @@
   <!-- Google Fonts: Cormorant Garamond, Cinzel, Inter, Courier Prime, Great Vibes / Dancing Script -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital,wght@0,400;1,400&family=Dancing+Script:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:ital,wght@0,400;1,400&family=Dancing+Script:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <!-- QRCode.js for crisp scannable QR codes -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -124,6 +124,30 @@
       font-weight: 400;
       line-height: 2.05;
       letter-spacing: 0.08em;
+    }
+
+    /* Classy Georgia styling for author credit below footer note */
+    .footer-author-georgia {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+    }
+
+    /* Vintage, timeless, and formally balanced footer credit */
+    .footer-author-vintage-modern {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: #3E2F26;
+      font-variant: normal;
+      text-transform: uppercase;
+      line-height: 1.4;
+      margin-top: 0.35rem;
+      display: inline-block;
+      opacity: 0.92;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
     /* Minimal hairline form inputs */
@@ -589,11 +613,11 @@
   <header class="no-print w-full border-b border-taupe/15 bg-ivory/90 backdrop-blur-sm sticky top-0 z-30">
     <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <div class="w-7 h-7 border border-brass/70 flex items-center justify-center font-display text-[11px] text-brass-dark tracking-wider" aria-label="A">
-          A
+        <div class="w-7 h-7 border border-brass/70 flex items-center justify-center font-display text-[11px] text-brass-dark tracking-wider" aria-label="K">
+          K
         </div>
         <div class="leading-none">
-          <h1 class="font-display text-xs sm:text-sm tracking-[0.22em] text-espresso-deep uppercase">AIVAN JOB T. CASTAÑEDA</h1>
+          <h1 class="font-display text-xs sm:text-sm tracking-[0.22em] text-espresso-deep uppercase">KEEPSAKE</h1>
         </div>
       </div>
 
@@ -634,7 +658,7 @@
           <!-- Form Inputs -->
           <div class="space-y-4">
             <div>
-              <label for="input-subtitle" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Occasion Subtitle</label>
+              <label for="input-subtitle" class="block text-[10px] uppercase tracking-[0.18em] text-taupe mb-1.5">Occasion Title</label>
               <input id="input-subtitle" type="text" value="" oninput="syncAndRender()"
                 placeholder="e.g., A Note for You"
                 class="studio-input px-3.5 py-2.5 text-sm font-serif text-base" />
@@ -802,7 +826,7 @@
                 <div class="flex items-center justify-center mt-11 pt-5 border-t border-taupe/15">
                   <span id="prev-monogram-footer" class="font-display text-[9px] tracking-[0.34em] uppercase text-taupe"></span>
                 </div>
-                <p class="text-center font-display text-[8px] tracking-[0.26em] uppercase text-taupe/80 mt-2">AIVAN JOB T. CASTAÑEDA</p>
+                <p class="text-center font-display text-[8px] tracking-[0.26em] uppercase text-taupe/80 mt-2">KEEPSAKE</p>
               </div>
             </div>
           </div>
@@ -941,7 +965,7 @@
             </div>
 
             <p id="rec-full-recipient" class="font-serif italic text-base sm:text-lg font-light text-espresso-muted mb-5"></p>
-            <div id="rec-full-message" class="whitespace-pre-line text-espresso-deep mb-10"></div>
+            <div id="rec-full-message" class="whitespace-pre-line text-espresso-deep mb-12"></div>
 
             <div class="flex flex-col items-end mt-7">
               <p id="rec-full-closing" class="font-serif italic text-sm sm:text-base font-light text-espresso-muted mb-1"></p>
@@ -951,7 +975,7 @@
             <div class="flex items-center justify-center mt-12 pt-5 border-t border-taupe/15">
               <span id="rec-full-monogram" class="font-display text-[9px] tracking-[0.34em] uppercase text-taupe"></span>
             </div>
-            <p class="text-center font-display text-[8px] tracking-[0.26em] uppercase text-taupe/80 mt-2">AIVAN JOB T. CASTAÑEDA</p>
+            <p class="text-center font-display text-[8px] tracking-[0.26em] uppercase text-taupe/80 mt-2">KEEPSAKE</p>
           </div>
         </div>
 
@@ -975,9 +999,7 @@
     <p class="text-[10px] uppercase tracking-[0.22em] text-taupe">
       Notes are privately encoded in your link
     </p>
-    <p class="font-display text-[10px] uppercase tracking-[0.26em] text-espresso-deep">
-      AIVAN JOB T. CASTAÑEDA
-    </p>
+    <p class="footer-author-vintage-modern">Aivan Job T. Castañeda</p>
   </footer>
 
   <!-- ===================================================
