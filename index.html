@@ -1948,30 +1948,77 @@
 
     function downloadQRCode() {
       const container = document.getElementById('qrcode-container');
+      if (!container) {
+        showToast('QR code is not ready yet');
+        return;
+      }
       const canvas = container.querySelector('canvas');
       const img = container.querySelector('img');
-      const rawUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
-      if (!rawUrl) return;
+      const rawUrl = canvas ? canvas.toDataURL('image/png') : (img && img.src ? img.src : '');
+      if (!rawUrl) {
+        showToast('Generate a QR code first');
+        return;
+      }
+
+      const safeName = (state.rec || 'note').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'qr';
+      const filename = `keepsake-${safeName}-qr.png`;
+
+      const triggerDownload = (href) => {
+        try {
+          const a = document.createElement('a');
+          a.href = href;
+          a.download = filename;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('QR Code PNG saved');
+        } catch (_) {
+          window.open(href, '_blank', 'noopener');
+          showToast('Opened QR — long-press or right-click to save');
+        }
+      };
+
+      const saveWithPadding = (sourceCanvasOrImg) => {
+        try {
+          const pad = 28;
+          const outCanvas = document.createElement('canvas');
+          const w = sourceCanvasOrImg.width || 184;
+          const h = sourceCanvasOrImg.height || 184;
+          outCanvas.width = w + pad * 2;
+          outCanvas.height = h + pad * 2;
+          const ctx = outCanvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+          ctx.drawImage(sourceCanvasOrImg, pad, pad, w, h);
+
+          if (outCanvas.toBlob) {
+            outCanvas.toBlob((blob) => {
+              if (!blob) {
+                triggerDownload(outCanvas.toDataURL('image/png'));
+                return;
+              }
+              const blobUrl = URL.createObjectURL(blob);
+              triggerDownload(blobUrl);
+              setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+            }, 'image/png');
+          } else {
+            triggerDownload(outCanvas.toDataURL('image/png'));
+          }
+        } catch (_) {
+          triggerDownload(rawUrl);
+        }
+      };
+
+      if (canvas) {
+        saveWithPadding(canvas);
+        return;
+      }
 
       const exportImg = new Image();
-      exportImg.onload = () => {
-        const pad = 28;
-        const outCanvas = document.createElement('canvas');
-        outCanvas.width = exportImg.width + pad * 2;
-        outCanvas.height = exportImg.height + pad * 2;
-        const ctx = outCanvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
-        ctx.drawImage(exportImg, pad, pad, exportImg.width, exportImg.height);
-
-        const a = document.createElement('a');
-        a.href = outCanvas.toDataURL('image/png');
-        a.download = `note-${(state.rec || 'qr').toLowerCase().replace(/\s+/g, '-')}.png`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        showToast('QR Code PNG downloaded');
-      };
+      exportImg.crossOrigin = 'anonymous';
+      exportImg.onload = () => saveWithPadding(exportImg);
+      exportImg.onerror = () => triggerDownload(rawUrl);
       exportImg.src = rawUrl;
     }
 
